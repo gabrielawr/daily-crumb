@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff3df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Crumb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>The Daily Crumb</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Gaegu:wght@700&family=Grenze+Gotisch:wght@800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#45132f;--tom:#e8472c;--mar:#f8b133;--pur:#8d3b88;--pink:#ffa6b3;--blush:#ffd9d8;--pap:#fff3df;--rasp:#c9326b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--pap);color:var(--ink);font:500 16px/1.45 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.04;letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.1}
+.hand{font-family:Gaegu,'Comic Sans MS',cursive;font-weight:700;line-height:1}
+:focus-visible{outline:3px solid var(--pur);outline-offset:3px}
+.wrap{max-width:1000px;margin:auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:6px 14px;border:2.5px solid var(--ink);border-radius:22px 9px 26px 8px/9px 24px 8px 22px;background:var(--pap);font-weight:700;text-decoration:none;text-align:center}
+.b.ink{background:var(--ink);color:var(--pap)}.b.mar{background:var(--mar)}
+.b:active{transform:translateY(2px)}
+.b:nth-child(odd){rotate:-.8deg}.b:nth-child(even){rotate:.8deg}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.mast{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;padding-bottom:4px}
+.logo{display:flex;align-items:center;gap:1px;text-decoration:none}
+.logo .hand{font-size:clamp(20px,6.2vw,32px);line-height:.85;margin-right:6px;rotate:-6deg}
+.cut{display:inline-block;font-size:clamp(38px,12vw,62px);line-height:1;padding:2px .21em .09em;font-weight:700}
+.cut.g{font-family:'Grenze Gotisch',serif;font-weight:800}
+#date{font-size:18px;text-align:right}
+nav{display:flex;gap:4px;padding-bottom:6px}
+nav a{min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:700;text-decoration:none}
+nav a:first-child{margin-left:-12px}
+nav a[aria-current]{text-decoration:underline wavy var(--tom) 3px;text-underline-offset:6px}
+</style>
+<header class="wrap">
+<div class="mast"><a class="logo" href="#paper" aria-label="The Daily Crumb, front page"><span class="hand" aria-hidden="true">the<br>daily</span><span class="cut g" aria-hidden="true" style="background:#e8472c;color:#fff3df;rotate:-5deg;clip-path:polygon(0.0% 0.9%, 9.0% 5.9%, 18.0% 5.3%, 27.0% 1.8%, 36.0% 3.5%, 45.0% 3.1%, 54.0% 4.6%, 63.0% 5.5%, 72.0% 0.7%, 81.0% 0.2%, 90.0% 5.9%, 99.0% 3.0%, 94.7% 0.0%, 100.0% 9.0%, 96.9% 18.0%, 94.9% 27.0%, 98.4% 36.0%, 93.4% 45.0%, 93.7% 54.0%, 99.8% 63.0%, 99.8% 72.0%, 96.2% 81.0%, 93.4% 90.0%, 97.3% 99.0%, 100.0% 98.5%, 91.0% 97.0%, 82.0% 99.8%, 73.0% 98.4%, 64.0% 96.9%, 55.0% 96.5%, 46.0% 98.4%, 37.0% 98.4%, 28.0% 98.5%, 19.0% 96.8%, 10.0% 98.0%, 1.0% 99.8%, 5.9% 100.0%, 3.9% 91.0%, 4.5% 82.0%, 1.3% 73.0%, 6.9% 64.0%, 6.0% 55.0%, 0.8% 46.0%, 2.3% 37.0%, 5.1% 28.0%, 5.0% 19.0%, 6.6% 10.0%, 3.0% 1.0%)">C</span><span class="cut" aria-hidden="true" style="background:#f8b133;color:#45132f;rotate:4deg;clip-path:polygon(0.0% 6.7%, 9.0% 6.6%, 18.0% 0.4%, 27.0% 0.6%, 36.0% 5.8%, 45.0% 5.2%, 54.0% 4.7%, 63.0% 2.2%, 72.0% 4.2%, 81.0% 4.2%, 90.0% 4.1%, 99.0% 1.1%, 97.0% 0.0%, 97.2% 9.0%, 94.9% 18.0%, 93.0% 27.0%, 93.4% 36.0%, 96.2% 45.0%, 96.9% 54.0%, 98.1% 63.0%, 99.7% 72.0%, 99.8% 81.0%, 96.7% 90.0%, 97.8% 99.0%, 100.0% 97.3%, 91.0% 93.8%, 82.0% 96.3%, 73.0% 96.1%, 64.0% 98.3%, 55.0% 99.8%, 46.0% 97.7%, 37.0% 99.0%, 28.0% 96.4%, 19.0% 93.0%, 10.0% 95.3%, 1.0% 98.7%, 6.3% 100.0%, 5.6% 91.0%, 5.1% 82.0%, 6.3% 73.0%, 5.3% 64.0%, 5.5% 55.0%, 2.5% 46.0%, 6.9% 37.0%, 6.7% 28.0%, 1.1% 19.0%, 5.3% 10.0%, 5.0% 1.0%)">r</span><span class="cut" aria-hidden="true" style="background:#8d3b88;color:#fff3df;rotate:-3deg;clip-path:polygon(0.0% 1.7%, 9.0% 3.8%, 18.0% 2.6%, 27.0% 4.2%, 36.0% 4.4%, 45.0% 0.5%, 54.0% 0.1%, 63.0% 5.9%, 72.0% 1.8%, 81.0% 1.6%, 90.0% 7.0%, 99.0% 3.3%, 94.1% 0.0%, 96.7% 9.0%, 95.5% 18.0%, 98.9% 27.0%, 95.6% 36.0%, 93.9% 45.0%, 96.3% 54.0%, 94.8% 63.0%, 95.3% 72.0%, 99.6% 81.0%, 94.7% 90.0%, 95.9% 99.0%, 100.0% 97.9%, 91.0% 99.8%, 82.0% 93.9%, 73.0% 96.7%, 64.0% 95.0%, 55.0% 93.8%, 46.0% 95.0%, 37.0% 93.6%, 28.0% 97.2%, 19.0% 94.4%, 10.0% 96.9%, 1.0% 93.5%, 6.2% 100.0%, 0.7% 91.0%, 1.0% 82.0%, 1.5% 73.0%, 6.8% 64.0%, 3.1% 55.0%, 4.4% 46.0%, 2.1% 37.0%, 3.6% 28.0%, 2.7% 19.0%, 2.5% 10.0%, 4.1% 1.0%)">U</span><span class="cut g" aria-hidden="true" style="background:#ffa6b3;color:#45132f;rotate:5deg;clip-path:polygon(0.0% 1.7%, 9.0% 0.7%, 18.0% 2.8%, 27.0% 1.1%, 36.0% 0.5%, 45.0% 2.8%, 54.0% 6.4%, 63.0% 5.6%, 72.0% 5.4%, 81.0% 1.6%, 90.0% 3.8%, 99.0% 1.9%, 98.8% 0.0%, 99.3% 9.0%, 98.5% 18.0%, 93.5% 27.0%, 94.2% 36.0%, 94.4% 45.0%, 94.4% 54.0%, 98.6% 63.0%, 97.8% 72.0%, 95.6% 81.0%, 94.9% 90.0%, 94.0% 99.0%, 100.0% 93.8%, 91.0% 99.4%, 82.0% 95.8%, 73.0% 95.3%, 64.0% 96.5%, 55.0% 98.8%, 46.0% 96.7%, 37.0% 99.4%, 28.0% 93.5%, 19.0% 93.9%, 10.0% 96.2%, 1.0% 97.9%, 6.4% 100.0%, 4.0% 91.0%, 6.2% 82.0%, 5.9% 73.0%, 3.6% 64.0%, 2.9% 55.0%, 4.2% 46.0%, 3.0% 37.0%, 1.1% 28.0%, 2.1% 19.0%, 5.7% 10.0%, 0.3% 1.0%)">m</span><span class="cut" aria-hidden="true" style="background:#c9326b;color:#fff3df;rotate:-4deg;clip-path:polygon(0.0% 4.4%, 9.0% 5.2%, 18.0% 5.6%, 27.0% 6.6%, 36.0% 5.2%, 45.0% 6.5%, 54.0% 0.2%, 63.0% 3.3%, 72.0% 6.6%, 81.0% 4.5%, 90.0% 6.3%, 99.0% 0.8%, 96.7% 0.0%, 98.3% 9.0%, 96.2% 18.0%, 96.0% 27.0%, 99.9% 36.0%, 98.5% 45.0%, 98.0% 54.0%, 93.6% 63.0%, 94.6% 72.0%, 98.9% 81.0%, 94.4% 90.0%, 99.0% 99.0%, 100.0% 95.7%, 91.0% 99.1%, 82.0% 100.0%, 73.0% 93.9%, 64.0% 98.5%, 55.0% 98.5%, 46.0% 93.1%, 37.0% 93.9%, 28.0% 98.0%, 19.0% 93.3%, 10.0% 96.2%, 1.0% 95.3%, 1.4% 100.0%, 6.6% 91.0%, 4.8% 82.0%, 6.8% 73.0%, 6.3% 64.0%, 2.1% 55.0%, 2.5% 46.0%, 1.2% 37.0%, 1.0% 28.0%, 0.5% 19.0%, 2.1% 10.0%, 4.2% 1.0%)">B</span></a><div id="date" class="hand"></div></div>
+<nav aria-label="Sections"><a href="#paper">Paper</a><a href="#radio">Radio</a><a href="#clippings">Clippings</a></nav>
+</header>
+
+<style>
+.top{display:grid}
+.pic{position:relative;overflow:hidden;background:var(--pink)}
+.pic svg{display:block;width:100%;height:auto}
+.top .pic{background:none}
+#bubble{position:absolute;left:70.8%;top:30%;width:25.2%;height:15.2%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(17px,5vw,25px);line-height:.95}
+.lead{padding-top:6px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.lead h2 a{text-decoration:underline var(--tom) 3px;text-decoration-skip-ink:none;text-underline-offset:5px}
+.btns{display:flex;gap:8px}.btns .b{flex:1 1 auto;padding:6px 10px;white-space:nowrap}
+.meta{font-size:15px}
+.fb{display:flex;flex-wrap:wrap;gap:0 16px}
+.fb button{min-height:44px;padding:0;border:0;background:none;font-weight:700;font-size:15px;text-decoration:underline 2px;text-underline-offset:4px;text-decoration-color:var(--pink)}
+.fb button[aria-pressed=true]{color:var(--pur);text-decoration:underline wavy var(--tom) 2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:30px 22px;padding-top:34px}
+.scrap{position:relative;rotate:-.9deg}.scrap:nth-child(even){rotate:.9deg}
+.scrap>div{background:var(--blush);padding:9px 9px 8px;clip-path:polygon(0.0% 0.2%, 9.0% 1.0%, 18.0% 0.9%, 27.0% 0.7%, 36.0% 0.3%, 45.0% 1.1%, 54.0% 1.1%, 63.0% 0.7%, 72.0% 0.7%, 81.0% 0.3%, 90.0% 0.0%, 99.0% 0.5%, 99.2% 0.0%, 99.9% 9.0%, 98.9% 18.0%, 99.7% 27.0%, 99.7% 36.0%, 99.9% 45.0%, 98.6% 54.0%, 99.0% 63.0%, 98.8% 72.0%, 99.1% 81.0%, 100.0% 90.0%, 99.5% 99.0%, 100.0% 99.3%, 91.0% 99.8%, 82.0% 98.7%, 73.0% 99.5%, 64.0% 99.8%, 55.0% 98.9%, 46.0% 99.8%, 37.0% 98.7%, 28.0% 99.4%, 19.0% 99.2%, 10.0% 99.5%, 1.0% 99.3%, 0.3% 100.0%, 0.1% 91.0%, 1.2% 82.0%, 0.3% 73.0%, 1.1% 64.0%, 0.3% 55.0%, 1.4% 46.0%, 1.3% 37.0%, 1.1% 28.0%, 1.1% 19.0%, 0.8% 10.0%, 1.0% 1.0%)}
+.scrap svg{display:block;width:100%;height:auto}
+.scrap .in{padding:11px 7px 0;display:flex;flex-direction:column;gap:9px}
+.scrap::before{content:"";position:absolute;z-index:1;top:-10px;left:38%;width:76px;height:22px;background:#f8cf7c;opacity:.93;rotate:-4deg;clip-path:polygon(0.0% 0.1%, 9.0% 1.0%, 18.0% 3.5%, 27.0% 6.2%, 36.0% 1.2%, 45.0% 1.0%, 54.0% 2.1%, 63.0% 6.8%, 72.0% 1.3%, 81.0% 6.7%, 90.0% 6.0%, 99.0% 1.2%, 95.2% 0.0%, 96.0% 9.0%, 96.3% 18.0%, 91.0% 27.0%, 99.2% 36.0%, 99.8% 45.0%, 91.5% 54.0%, 96.4% 63.0%, 98.2% 72.0%, 97.0% 81.0%, 96.7% 90.0%, 91.4% 99.0%, 100.0% 98.1%, 91.0% 98.0%, 82.0% 94.7%, 73.0% 95.1%, 64.0% 91.4%, 55.0% 92.5%, 46.0% 96.8%, 37.0% 98.2%, 28.0% 92.5%, 19.0% 91.1%, 10.0% 99.7%, 1.0% 93.4%, 7.8% 100.0%, 5.9% 91.0%, 2.0% 82.0%, 7.2% 73.0%, 6.6% 64.0%, 1.7% 55.0%, 5.8% 46.0%, 2.0% 37.0%, 0.4% 28.0%, 3.0% 19.0%, 3.0% 10.0%, 3.6% 1.0%)}
+.end{padding:42px 0 46px;text-align:center;font-size:27px;color:var(--pur)}
+.end small{display:block;font:500 15px/1.4 'Familjen Grotesk',sans-serif;color:var(--ink);margin-top:8px}
+#say{min-height:0;font-weight:700;color:var(--pur)}
+@media(min-width:760px){.top{grid-template-columns:1.1fr 1fr;gap:34px;max-width:1000px;margin:auto;padding:0 18px}.top .lead{padding:0}}
+</style>
+<main id="paper">
+<div class="top">
+<div class="pic"><svg viewBox="0 0 390 330" role="img" aria-label="A girl with cropped hair and a striped rugby shirt reads on a pile of books while a pigeon in a cap looks over, drawn in crayon and ink" style="display: block">
+<defs>
+<pattern id="md" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="2" fill="#e8472c"></circle></pattern>
+<pattern id="mb" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="3.2" fill="#8d3b88"></circle></pattern>
+<clipPath id="shirt"><path d="M136 126 C112 130 100 150 92 196 L112 226 H248 L268 196 C260 150 248 130 224 126 Z"></path></clipPath>
+<clipPath id="pb"><path d="M92 236 C70 190 88 128 142 112 C160 106 170 92 172 74 C176 38 240 34 246 78 C250 104 262 122 262 160 C262 206 226 240 176 240 Z"></path></clipPath>
+<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="a"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="a" scale="7" xChannelSelector="R" yChannelSelector="G" result="b"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="8" result="c"></feTurbulence><feDisplacementMap in="b" in2="c" scale="2.6" xChannelSelector="G" yChannelSelector="R"></feDisplacementMap></filter></defs>
+<path d="M0 0 L0 5 L8 10 L22 5 L30 3 L45 12 L52 5 L67 7 L76 11 L87 5 L94 11 L105 11 L115 5 L126 9 L138 4 L154 6 L167 8 L176 5 L187 4 L202 11 L209 12 L225 10 L236 11 L251 5 L264 9 L277 8 L287 6 L294 4 L308 9 L319 8 L336 8 L348 4 L365 5 L378 12 L390 8 L390 316 L390 318 L389 314 L382 320 L366 315 L357 320 L349 315 L336 317 L326 318 L310 318 L303 314 L295 316 L285 315 L269 314 L262 323 L254 317 L244 314 L230 322 L223 322 L216 315 L209 316 L196 322 L185 322 L172 320 L162 322 L154 321 L141 314 L125 318 L116 314 L106 315 L93 323 L79 315 L66 320 L50 316 L42 322 L28 316 L21 322 L12 316 L0 318 Z" fill="#ffa6b3"></path>
+<g filter="url(#wob)"><path d="M-4 -93 L-28 -89 L43 -84 L-43 -79 L58 -78 L-64 -73 L71 -69 L-71 -61 L71 -59 L-74 -55 L77 -51 L-82 -47 L88 -42 L-83 -35 L85 -33 L-93 -26 L95 -23 L-94 -17 L93 -14 L-91 -9 L91 -6 L-96 -2 L95 5 L-93 8 L89 13 L-94 17 L92 23 L-91 27 L90 32 L-87 34 L91 37 L-87 46 L84 49 L-77 52 L75 57 L-70 62 L67 68 L-61 70 L52 76 L-52 82 L36 87 L-21 89" transform="translate(180 100) rotate(-28)" fill="none" stroke="#e8472c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M2 -33 L-24 -27 L21 -22 L-32 -15 L32 -12 L-35 -7 L32 1 L-30 7 L34 9 L-35 14 L33 22 L-28 26 L10 33" transform="translate(52 60) rotate(20)" fill="none" stroke="#f8b133" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-1 -17 L-134 -12 L173 -8 L-196 -6 L204 0 L-200 3 L185 7 L-136 13 L53 14" transform="translate(195 300) rotate(0)" fill="none" stroke="#8d3b88" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+<g stroke="#45132f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M78 284 H284 V308 H78 Z" fill="#e8472c"></path><path d="M98 262 H268 V284 H98 Z" fill="#fff3df"></path><path d="M84 242 H278 V262 H84 Z" fill="#ffa6b3"></path>
+<path d="M96 284 V308 M106 284 V308 M250 262 V284 M102 242 V262" fill="none"></path>
+<path d="M22 268 H56 V292 C56 304 22 304 22 292 Z" fill="#fff3df"></path><path d="M56 274 C70 274 70 292 56 292" fill="none"></path><path d="M34 258 C28 250 40 246 34 238 M46 258 C40 250 52 246 46 238" fill="none"></path>
+<path d="M168 106 H192 V134 H168 Z" fill="#e2a075"></path>
+<g clip-path="url(#shirt)" stroke="none"><rect x="80" y="120" width="200" height="120" fill="#8d3b88"></rect><rect x="80" y="144" width="200" height="17" fill="#fff3df"></rect><rect x="80" y="178" width="200" height="17" fill="#fff3df"></rect><rect x="80" y="212" width="200" height="17" fill="#fff3df"></rect></g>
+<path d="M136 126 C112 130 100 150 92 196 L112 226 H248 L268 196 C260 150 248 130 224 126 Z" fill="none"></path>
+<path d="M164 122 L180 142 L196 122 L210 130 L194 154 L180 142 L166 154 L150 130 Z" fill="#fff3df"></path>
+<path d="M112 206 C82 204 60 222 64 238 C70 252 140 250 180 238 C220 250 290 252 296 238 C300 222 278 204 248 206 Z" fill="#f8b133"></path>
+<path d="M112 224 C136 224 160 230 180 238 C200 230 224 224 248 224" fill="none"></path>
+<path d="M136 234 C146 224 166 230 184 240 V252 H126 C122 244 126 236 136 234 Z" fill="#e8472c"></path><path d="M224 234 C214 224 194 230 176 240 V252 H234 C238 244 234 236 224 234 Z" fill="#e8472c"></path><path d="M126 252 H234" stroke="#45132f" stroke-width="8"></path><path d="M150 233 L146 241 M210 233 L214 241" stroke="#fff3df"></path>
+<path d="M112 158 L180 168 V220 L112 208 Z" fill="#fff3df"></path><path d="M248 158 L180 168 V220 L248 208 Z" fill="#fff3df"></path>
+<path d="M122 173 L168 180 M122 185 L150 189 M192 180 L238 173" fill="none"></path><path d="M194 190 L236 184 V199 L194 206 Z" fill="#ffa6b3" stroke-width="3"></path>
+<circle cx="110" cy="188" r="11" fill="#e2a075"></circle><circle cx="250" cy="188" r="11" fill="#e2a075"></circle>
+<path d="M146 66 C146 40 214 40 214 66 V84 C214 106 198 118 180 118 C162 118 146 106 146 84 Z" fill="#e2a075"></path>
+<path d="M146 78 C134 78 134 96 147 96 M214 78 C226 78 226 96 213 96" fill="#e2a075"></path>
+<path d="M142 82 C128 48 144 18 176 20 C186 10 202 14 204 22 C228 26 234 56 218 82 C214 74 214 66 210 58 C198 64 184 60 176 50 C172 62 158 64 152 62 C148 68 148 76 142 82 Z" fill="#45132f"></path>
+<path d="M156 78 L168 76 M192 76 L204 78" fill="none"></path>
+<path d="M181 84 L177 95 L183 96" fill="none" stroke-width="3"></path><path d="M172 105 Q181 109 190 102" fill="none"></path>
+</g>
+<path d="M158 86 L153 83 M202 86 L207 83" stroke="#45132f" stroke-width="3" stroke-linecap="round"></path><circle cx="163" cy="87" r="4.5" fill="#45132f"></circle><circle cx="197" cy="87" r="4.5" fill="#45132f"></circle><ellipse cx="156" cy="97" rx="6" ry="4" fill="#e8472c" opacity="0.65"></ellipse><ellipse cx="204" cy="97" rx="6" ry="4" fill="#e8472c" opacity="0.65"></ellipse>
+<path d="M198 34 L216 44" stroke="#ffa6b3" stroke-width="6" stroke-linecap="round"></path><path d="M160 30 C154 34 151 40 150 46" fill="none" stroke="#f8b133" stroke-width="3.4" stroke-linecap="round"></path>
+<circle cx="222" cy="100" r="4" fill="#fff3df" stroke="#45132f" stroke-width="2.5"></circle>
+<g transform="translate(422 183) scale(-0.48 0.48)" stroke="#45132f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M168 238 V256 M204 238 V256 M156 258 H178 M192 258 H214" fill="none"></path>
+<path d="M92 236 C70 190 88 128 142 112 C160 106 170 92 172 74 C176 38 240 34 246 78 C250 104 262 122 262 160 C262 206 226 240 176 240 Z" fill="#fff3df"></path>
+<g clip-path="url(#pb)" stroke="none"><path d="M160 88 C190 118 230 118 262 96 L270 130 C230 150 180 146 140 112 Z" fill="#ffa6b3"></path><path d="M80 206 C120 236 210 236 264 186 V250 H70 Z" fill="url(#mb)"></path></g>
+<path d="M92 236 C70 190 88 128 142 112 C160 106 170 92 172 74 C176 38 240 34 246 78 C250 104 262 122 262 160 C262 206 226 240 176 240 Z" fill="none"></path>
+<path d="M104 150 C146 126 200 150 204 200 C164 222 118 206 104 150 Z" fill="#f8b133"></path>
+<path d="M243 72 L278 84 L244 96 Z" fill="#e8472c"></path><path d="M166 54 C166 14 240 6 250 46 C228 40 196 42 166 54 Z" fill="#e8472c"></path><path d="M214 45 C240 34 268 40 274 54 Z" fill="#e8472c"></path>
+<circle cx="224" cy="72" r="9" fill="#45132f" stroke="none"></circle>
+</g>
+<path d="M282 100 C304 90 352 92 370 98 C382 108 380 140 370 148 C356 154 344 153 334 153 C330 162 326 168 318 174 C321 166 321 160 319 153 C300 154 286 152 280 146 C270 136 270 110 282 100 Z" fill="#fff3df" stroke="#45132f" stroke-width="3"></path>
+<g fill="none" stroke="#45132f" stroke-width="3"><path d="M318 44 L324 58 L338 60 L327 69 L331 83 L318 75 L306 83 L309 69 L298 60 L313 58 Z" fill="#f8b133"></path><path d="M20 150 C34 140 30 166 44 156 C56 148 52 172 66 162"></path><path d="M24 186 L36 198 M36 186 L24 198" stroke="#e8472c" stroke-width="5"></path></g></g></svg><div id="bubble" class="hand">coo.</div></div>
+<div class="wrap lead" id="lead"><h2>Unfolding today's paper</h2><p>One moment, the pigeon is bringing it.</p></div>
+</div>
+<div class="wrap"><section class="two" id="rest" aria-label="More stories"></section>
+<p class="end hand" id="end" hidden>the end. go have an opinion about it<small id="late"></small></p></div>
+</main>
+
+<style>
+.radio{display:grid;gap:18px}
+.rp{position:relative;background:var(--mar);overflow:hidden}
+.rp svg{display:block;width:100%;height:auto}
+#cap{position:absolute;left:4%;right:4%;top:3%;min-height:19%;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--pap);border:3px solid var(--ink);border-radius:26px 18px 30px 16px/18px 28px 16px 26px;padding:9px 14px;font-size:clamp(18px,5.3vw,24px)}
+#cap::after{content:"";position:absolute;bottom:-14px;left:28%;width:20px;height:20px;background:var(--pap);border:solid var(--ink);border-width:0 3px 3px 0;rotate:45deg;translate:0 -2px}
+#cap.pip::after{left:68%}
+.ctl{display:flex;flex-direction:column;gap:16px;padding-bottom:30px}
+#seek{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;--p:0%}
+#seek::-webkit-slider-runnable-track{height:7px;border-radius:5px 9px 4px 8px;background:linear-gradient(90deg,var(--pur) var(--p),#e6c9bf var(--p))}
+#seek::-moz-range-track{height:7px;border-radius:5px;background:linear-gradient(90deg,var(--pur) var(--p),#e6c9bf var(--p))}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:25px;height:25px;margin-top:-9px;border:3px solid var(--ink);border-radius:52% 48% 45% 55%;background:var(--tom)}
+#seek::-moz-range-thumb{width:20px;height:20px;border:3px solid var(--ink);border-radius:50%;background:var(--tom)}
+.t{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:-8px}
+.keys{display:flex;align-items:center;justify-content:center;gap:18px}
+.keys button{width:56px;height:56px;border:2.5px solid var(--ink);border-radius:48% 52% 45% 55%/54% 46% 56% 44%;background:var(--pap);font-weight:700}
+.keys #play{width:80px;height:80px;background:var(--tom);display:grid;place-items:center}
+#q{list-style:none;margin:0;padding:0}
+#q button{width:100%;min-height:54px;padding:9px 0;display:flex;gap:12px;justify-content:space-between;align-items:center;text-align:left;border:0;border-top:2px dashed var(--pink);background:none;font-weight:700}
+#q button[aria-current]{color:var(--pur)}
+#q span{flex:none;font-size:14px}
+details{border-top:2px dashed var(--pink);padding-top:6px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline 2px var(--pink);text-underline-offset:4px}
+textarea{width:100%;min-height:130px;margin:8px 0 10px;padding:12px;font-size:16px;border:2.5px solid var(--ink);border-radius:10px 18px 9px 16px;background:#fffaf0;resize:vertical}
+@media(min-width:760px){.radio{grid-template-columns:1fr 1fr;max-width:1000px;margin:auto;padding:0 18px;gap:34px;align-items:start}.radio .wrap{padding:0}}
+</style>
+<main id="radio" hidden>
+<div class="radio">
+<div class="rp"><svg viewBox="0 -70 390 464" role="img" aria-label="The girl and the pigeon in headphones, talking into microphones, drawn in crayon and ink" style="display: block">
+<defs><clipPath id="ls"><path d="M58 262 C22 270 4 300 -4 400 H232 C226 300 206 270 170 262 Z"></path></clipPath><filter id="wr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5" result="a"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="a" scale="9" xChannelSelector="R" yChannelSelector="G" result="b"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="1" seed="8" result="c"></feTurbulence><feDisplacementMap in="b" in2="c" scale="2.6" xChannelSelector="G" yChannelSelector="R"></feDisplacementMap></filter></defs>
+<path d="M0 -70 H390 V396 L390 400 L380 401 L365 396 L352 395 L344 398 L336 396 L328 400 L317 397 L301 398 L291 400 L277 402 L269 399 L252 401 L236 404 L219 404 L211 404 L197 399 L184 397 L173 395 L161 396 L153 395 L144 402 L127 397 L118 401 L101 399 L90 399 L78 398 L70 399 L57 400 L46 402 L38 398 L27 398 L17 400 L0 396 Z" fill="#f8b133"></path>
+<g filter="url(#wr)"><path d="M-2 -128 L-38 -122 L46 -116 L-59 -110 L74 -107 L-75 -101 L86 -94 L-87 -89 L95 -86 L-102 -77 L109 -71 L-113 -67 L117 -62 L-113 -54 L120 -51 L-119 -45 L123 -38 L-129 -32 L127 -29 L-132 -20 L130 -17 L-129 -11 L132 -3 L-132 -0 L126 6 L-123 11 L130 15 L-132 22 L123 26 L-119 32 L124 38 L-125 43 L123 50 L-116 56 L114 62 L-110 67 L103 72 L-101 79 L96 84 L-94 89 L89 94 L-79 100 L68 104 L-69 110 L55 116 L-38 121 L11 127" transform="translate(112 170) rotate(-28)" fill="none" stroke="#e8472c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 -169 L-27 -167 L41 -159 L-53 -156 L60 -150 L-66 -146 L72 -140 L-76 -133 L74 -128 L-82 -126 L87 -120 L-91 -115 L91 -107 L-96 -103 L102 -96 L-99 -93 L104 -90 L-105 -85 L105 -79 L-105 -74 L113 -70 L-107 -63 L115 -58 L-114 -53 L111 -47 L-116 -39 L123 -35 L-123 -31 L122 -26 L-122 -21 L123 -17 L-123 -13 L116 -7 L-118 -2 L118 3 L-122 8 L120 12 L-118 20 L121 25 L-117 29 L117 34 L-122 38 L116 42 L-119 46 L113 55 L-108 57 L113 64 L-113 70 L104 74 L-108 80 L106 82 L-105 88 L102 95 L-102 97 L100 105 L-92 110 L85 116 L-85 121 L80 126 L-82 131 L79 132 L-67 141 L69 142 L-62 149 L47 152 L-39 161 L37 165 L-10 170" transform="translate(318 250) rotate(24)" fill="none" stroke="#8d3b88" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path></g>
+<clipPath id="fr"><path d="M0 -70 H390 V396 H0 Z"></path></clipPath><g clip-path="url(#fr)"><g filter="url(#wr)"><g stroke="#45132f" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M94 230 H134 V282 H94 Z" fill="#e2a075"></path>
+<g clip-path="url(#ls)" stroke="none"><rect x="-10" y="250" width="250" height="150" fill="#8d3b88"></rect><rect x="-10" y="292" width="250" height="24" fill="#fff3df"></rect><rect x="-10" y="342" width="250" height="24" fill="#fff3df"></rect></g>
+<path d="M58 262 C22 270 4 300 -4 400 H232 C226 300 206 270 170 262 Z" fill="none"></path>
+<path d="M88 258 L114 290 L140 258 L164 270 L136 312 L114 290 L92 312 L64 270 Z" fill="#fff3df"></path>
+<path d="M56 160 C56 116 172 116 172 160 V192 C172 230 144 250 114 250 C84 250 56 230 56 192 Z" fill="#e2a075"></path>
+<path d="M50 188 C26 130 50 82 104 86 C120 68 148 74 152 88 C194 94 202 146 178 188 C172 174 170 162 164 146 C144 156 120 150 106 132 C100 152 76 156 66 152 C60 164 58 176 50 188 Z" fill="#45132f"></path>
+<path d="M48 172 C34 60 194 60 180 172" fill="none" stroke-width="18"></path><path d="M48 172 C34 60 194 60 180 172" fill="none" stroke="#ffa6b3" stroke-width="9"></path>
+<rect x="34" y="164" width="26" height="50" rx="12" fill="#ffa6b3"></rect><rect x="168" y="164" width="26" height="50" rx="12" fill="#ffa6b3"></rect>
+<path d="M76 170 L94 167 M134 167 L152 170" fill="none"></path><path d="M116 188 L109 208 L119 210" fill="none"></path><path d="M100 224 C108 220 124 220 130 224 C126 238 104 238 100 224 Z" fill="#e8472c"></path>
+</g>
+<path d="M79 192 L71 187 M81 188 L75 181 M149 192 L157 187 M147 188 L153 181" stroke="#45132f" stroke-width="3.5" stroke-linecap="round"></path><path d="M124 124 L150 138" stroke="#ffa6b3" stroke-width="9" stroke-linecap="round"></path><path d="M72 136 C76 128 82 122 90 118" fill="none" stroke="#f8b133" stroke-width="7" stroke-linecap="round"></path><circle cx="181" cy="224" r="7" fill="#fff3df" stroke="#45132f" stroke-width="4"></circle><circle cx="47" cy="224" r="7" fill="#fff3df" stroke="#45132f" stroke-width="4"></circle><circle cx="86" cy="194" r="7" fill="#45132f"></circle><circle cx="142" cy="194" r="7" fill="#45132f"></circle><ellipse cx="76" cy="212" rx="10" ry="6" fill="#e8472c" opacity="0.6"></ellipse><ellipse cx="152" cy="212" rx="10" ry="6" fill="#e8472c" opacity="0.6"></ellipse>
+<g transform="translate(472 140) scale(-0.98 0.98)" stroke="#45132f" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 280 C64 200 88 134 142 112 C160 106 170 92 172 74 C176 38 240 34 246 78 C250 104 266 130 268 180 L266 280 Z" fill="#fff3df"></path>
+<path d="M160 96 C190 118 226 118 251 100 L261 130 C230 146 180 142 141 113 Z" fill="#ffa6b3"></path>
+<path d="M104 170 C146 146 200 170 206 280 H100 Z" fill="#f8b133"></path>
+<path d="M243 72 L278 82 L246 86 Z" fill="#e8472c"></path><path d="M246 88 L270 94 L243 98 Z" fill="#e8472c"></path>
+<path d="M166 54 C166 14 240 6 250 46 C228 40 196 42 166 54 Z" fill="#e8472c"></path><path d="M214 45 C240 34 268 40 274 54 Z" fill="#e8472c"></path>
+<path d="M186 82 C170 30 196 4 216 8" fill="none" stroke-width="13"></path><path d="M186 82 C170 30 196 4 216 8" fill="none" stroke="#ffa6b3" stroke-width="5"></path><rect x="174" y="66" width="24" height="36" rx="11" fill="#ffa6b3"></rect>
+<circle cx="225" cy="70" r="8" fill="#45132f" stroke="none"></circle>
+</g>
+<g stroke="#45132f" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M154 400 V318 M214 400 V318" fill="none" stroke-width="10"></path><rect x="138" y="262" width="32" height="58" rx="16" fill="#fff3df"></rect><rect x="198" y="262" width="32" height="58" rx="16" fill="#fff3df"></rect><path d="M138 282 H170 M138 294 H170 M198 282 H230 M198 294 H230" fill="none"></path>
+</g></g></g></svg><div id="cap" class="hand" aria-live="off">press play, we're ready</div></div>
+<div class="wrap ctl">
+<div><h2 id="rt" style="font-size:28px">Crumb Radio</h2><p class="meta" id="rm"></p></div>
+<div class="btns" role="group" aria-label="Kind of episode"><button class="b" id="mq" aria-pressed="false">Quick take</button><button class="b ink" id="mh" aria-pressed="true">Two hosts</button></div>
+<div><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position in episode"><div class="t"><span id="t0">0:00</span><span id="t1">0:00</span></div></div>
+<div class="keys"><button id="back" aria-label="Back 15 seconds">-15</button><button id="play" aria-label="Play"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path id="pi" fill="#fff3df" stroke="#fff3df" stroke-width="4" stroke-linejoin="round"/></svg></button><button id="fwd" aria-label="Forward 15 seconds">+15</button><button id="rate" aria-label="Speed, 1 times">1x</button></div>
+<p id="rs" role="status" class="meta"></p>
+<ul id="q" aria-label="Today's episodes"></ul>
+<details id="own" hidden><summary>Read me a whole article</summary><p class="meta">Paste the text and it's read out word for word, in your phone's own voice. The text isn't saved or sent anywhere.</p><textarea id="mine" aria-label="Article text"></textarea><button class="b mar" id="speak">Read it to me</button> <span id="ss" role="status" class="meta"></span></details>
+</div>
+</div>
+<audio id="au" preload="none"></audio>
+</main>
+
+<style>
+#clippings{padding-top:10px;padding-bottom:50px}
+#clippings ul{list-style:none;margin:16px 0 34px;padding:0}
+#clippings ul li{display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:2px dashed var(--pink);padding:10px 0}
+#clippings ul li a{font-weight:700;font-size:18px;line-height:1.2}
+#clippings ul li button{flex:none;min-height:44px;border:0;background:none;font-weight:700;text-decoration:underline 2px var(--pink);text-underline-offset:4px}
+</style>
+<main id="clippings" class="wrap" hidden>
+<h2>Clippings</h2><p>Stories you cut out to keep.</p><ul id="cl"></ul>
+<h2 style="font-size:28px">What the pigeon knows</h2><p id="know" style="margin:0 0 14px"></p>
+<div class="btns" style="flex-wrap:wrap"><button class="b" id="copy">Copy my likes</button></div><p id="cs" role="status" class="meta"></p>
+<details id="link"><summary>Send my likes by themselves</summary>
+<p class="meta">Set this up once and every tap on "More like this" or "Not for me" goes to the pigeon by itself. Your likes are then saved in a file in your public daily-crumb project, so others could see them.</p>
+<ol class="meta" style="padding-left:20px"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's key page</a> and name it Daily Crumb.</li><li>Under Repository access, choose Only select repositories, then daily-crumb.</li><li>Under Permissions, set Contents to Read and write. Leave everything else.</li><li>Create the key, copy it, and paste it here. It stays on this phone.</li></ol>
+<input id="key" type="password" autocomplete="off" aria-label="GitHub key" style="width:100%;min-height:47px;padding:8px 12px;font-size:16px;border:2.5px solid var(--ink);border-radius:10px 18px 9px 16px;background:#fffaf0;margin:6px 0 10px"><button class="b mar" id="conn">Connect</button> <button class="b" id="disc" hidden>Disconnect</button><p id="ks" role="status" class="meta"></p></details>
+<h2 style="font-size:28px;margin-top:34px">Old papers</h2><ul id="old" aria-label="Old papers"></ul>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https:\/\//.test(u||'')?u:'#paper',blob=u=>/^(\/_blob\/[\w-]+|audio\/[\w.-]+\.mp3)$/.test(u||'')?u:'';
+const ART={"brain": "<svg viewBox=\"0 0 193 92\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-label=\"A worried brain\" style=\"display: block; flex: none; background: #8d3b88\"><defs><filter id=\"w11\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.022\" numOctaves=\"2\" seed=\"11\" result=\"a\"><\/feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"a\" scale=\"6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"b\"><\/feDisplacementMap><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.35\" numOctaves=\"1\" seed=\"8\" result=\"c\"><\/feTurbulence><feDisplacementMap in=\"b\" in2=\"c\" scale=\"2.6\" xChannelSelector=\"G\" yChannelSelector=\"R\"><\/feDisplacementMap><\/filter><\/defs><g filter=\"url(#w11)\"><path d=\"M-0 -40 L-46 -33 L58 -27 L-75 -23 L73 -14 L-77 -7 L86 -2 L-79 3 L79 7 L-79 14 L73 21 L-66 26 L56 34 L-26 38\" transform=\"translate(96 46) rotate(-14)\" fill=\"none\" stroke=\"#b768b1\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path><g transform=\"translate(12 -16)\" stroke=\"#45132f\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M54 66 C46 54 56 42 66 44 C70 26 92 26 96 40 C112 32 126 48 118 62 C126 78 110 92 96 86 C88 96 70 94 66 84 C52 86 46 76 54 66 Z\" fill=\"#ffa6b3\"><\/path><path d=\"M66 44 C72 46 74 50 72 54 M96 40 C90 46 90 50 95 53 M80 77 Q86 71 92 77\" fill=\"none\"><\/path><path d=\"M30 40 C24 46 24 54 30 60 M140 40 C146 46 146 54 140 60 M18 32 C8 44 8 58 18 70 M152 32 C162 44 162 58 152 70\" fill=\"none\" stroke=\"#fff3df\"><\/path><\/g><circle cx=\"88\" cy=\"50\" r=\"4\" fill=\"#45132f\"><\/circle><circle cx=\"108\" cy=\"50\" r=\"4\" fill=\"#45132f\"><\/circle><\/g><\/svg>", "egg": "<svg viewBox=\"0 0 193 92\" preserveAspectRatio=\"xMidYMid slice\" role=\"img\" aria-label=\"A fried egg in sunglasses\" style=\"display: block; flex: none; background: #f8b133\"><defs><filter id=\"w12\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.022\" numOctaves=\"2\" seed=\"12\" result=\"a\"><\/feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"a\" scale=\"6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"b\"><\/feDisplacementMap><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.35\" numOctaves=\"1\" seed=\"8\" result=\"c\"><\/feTurbulence><feDisplacementMap in=\"b\" in2=\"c\" scale=\"2.6\" xChannelSelector=\"G\" yChannelSelector=\"R\"><\/feDisplacementMap><\/filter><\/defs><g filter=\"url(#w12)\"><path d=\"M0 -39 L-41 -36 L58 -27 L-72 -21 L74 -16 L-86 -12 L79 -3 L-83 4 L78 9 L-75 16 L69 20 L-63 26 L55 30 L-36 37\" transform=\"translate(96 46) rotate(-14)\" fill=\"none\" stroke=\"#e8472c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path><g transform=\"translate(20 -4) scale(0.88)\" stroke=\"#45132f\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 78 C18 54 42 48 52 40 C62 16 92 22 104 28 C128 24 134 46 130 56 C150 70 134 92 114 90 C98 102 72 98 62 94 C46 98 34 92 30 78 Z\" fill=\"#fff3df\"><\/path><circle cx=\"84\" cy=\"60\" r=\"27\" fill=\"#ffa6b3\"><\/circle><path d=\"M58 52 H110 M76 76 Q86 82 94 73\" fill=\"none\"><\/path><path d=\"M62 52 H81 V58 C81 68 62 68 62 58 Z M88 52 H107 V58 C107 68 88 68 88 58 Z\" fill=\"#45132f\"><\/path><\/g><\/g><\/svg>", "lock": "<svg viewBox=\"0 0 193 94\" role=\"img\" aria-label=\"A worried padlock with a crack in it\" style=\"background: #8d3b88\"><defs><filter id=\"slock\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.022\" numOctaves=\"2\" seed=\"7\" result=\"a\"><\/feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"a\" scale=\"6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"b\"><\/feDisplacementMap><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.35\" numOctaves=\"1\" seed=\"8\" result=\"c\"><\/feTurbulence><feDisplacementMap in=\"b\" in2=\"c\" scale=\"2.6\" xChannelSelector=\"G\" yChannelSelector=\"R\"><\/feDisplacementMap><\/filter><\/defs><g filter=\"url(#slock)\"><path d=\"M-2 -41 L-49 -37 L57 -31 L-67 -24 L76 -18 L-84 -14 L82 -5 L-90 2 L90 8 L-87 12 L78 18 L-70 24 L64 31 L-45 37\" transform=\"translate(96 47) rotate(-14)\" fill=\"none\" stroke=\"#b768b1\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path><g stroke=\"#45132f\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M76 42 V30 C76 6 118 6 118 30 V42\" fill=\"none\" stroke-width=\"13\"><\/path><path d=\"M76 42 V30 C76 6 118 6 118 30 V42\" fill=\"none\" stroke=\"#fff3df\" stroke-width=\"6\"><\/path><path d=\"M64 42 H130 V84 H64 Z\" fill=\"#f8b133\"><\/path><path d=\"M112 42 L106 54 L116 60 L110 70\" fill=\"none\"><\/path><circle cx=\"84\" cy=\"60\" r=\"3.4\" fill=\"#45132f\" stroke=\"none\"><\/circle><circle cx=\"100\" cy=\"60\" r=\"3.4\" fill=\"#45132f\" stroke=\"none\"><\/circle><path d=\"M86 73 Q92 68 98 73 M40 34 L50 40 M36 56 H48 M154 34 L144 40 M158 56 H146\" fill=\"none\"><\/path><\/g><\/g><\/svg>", "snake": "<svg viewBox=\"0 0 193 94\" role=\"img\" aria-label=\"A cross snake curled round a small glass jar\" style=\"background: #f8b133\"><defs><filter id=\"ssnake\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.022\" numOctaves=\"2\" seed=\"8\" result=\"a\"><\/feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"a\" scale=\"6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"b\"><\/feDisplacementMap><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.35\" numOctaves=\"1\" seed=\"8\" result=\"c\"><\/feTurbulence><feDisplacementMap in=\"b\" in2=\"c\" scale=\"2.6\" xChannelSelector=\"G\" yChannelSelector=\"R\"><\/feDisplacementMap><\/filter><\/defs><g filter=\"url(#ssnake)\"><path d=\"M-4 -41 L-50 -37 L63 -29 L-73 -25 L74 -19 L-82 -12 L87 -7 L-88 -0 L81 6 L-79 14 L83 18 L-74 25 L61 31 L-41 37 L6 42\" transform=\"translate(96 47) rotate(-14)\" fill=\"none\" stroke=\"#e8472c\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path><g stroke=\"#45132f\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M36 72 C70 84 150 84 158 70 C164 60 128 58 104 62 C70 66 54 58 60 44 C64 34 82 34 88 26\" fill=\"none\" stroke-width=\"19\"><\/path><path d=\"M36 72 C70 84 150 84 158 70 C164 60 128 58 104 62 C70 66 54 58 60 44 C64 34 82 34 88 26\" fill=\"none\" stroke=\"#ffa6b3\" stroke-width=\"12\"><\/path><path d=\"M74 24 C74 8 108 6 112 20 C114 32 78 40 74 24 Z\" fill=\"#ffa6b3\"><\/path><circle cx=\"98\" cy=\"18\" r=\"3.4\" fill=\"#45132f\" stroke=\"none\"><\/circle><path d=\"M92 11 L102 13 M112 23 L124 25 L130 21 M124 25 L129 30\" fill=\"none\"><\/path><path d=\"M126 34 H150 M129 34 V52 H147 V34\" fill=\"#fff3df\"><\/path><path d=\"M130 45 H146\" stroke=\"#8d3b88\" stroke-width=\"6\"><\/path><\/g><\/g><\/svg>", "computer": "<svg viewBox=\"0 0 193 94\" role=\"img\" aria-label=\"A little computer with a sleepy face\" style=\"background: #e8472c\"><defs><filter id=\"scomputer\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.022\" numOctaves=\"2\" seed=\"11\" result=\"a\"><\/feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"a\" scale=\"6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"b\"><\/feDisplacementMap><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.35\" numOctaves=\"1\" seed=\"8\" result=\"c\"><\/feTurbulence><feDisplacementMap in=\"b\" in2=\"c\" scale=\"2.6\" xChannelSelector=\"G\" yChannelSelector=\"R\"><\/feDisplacementMap><\/filter><\/defs><g filter=\"url(#scomputer)\"><path d=\"M1 -41 L-44 -34 L64 -31 L-70 -23 L78 -19 L-88 -12 L81 -4 L-83 2 L90 6 L-86 14 L72 21 L-75 24 L61 33 L-40 35\" transform=\"translate(96 47) rotate(-14)\" fill=\"none\" stroke=\"#ffa6b3\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path><g stroke=\"#45132f\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 12 H136 V66 H58 Z\" fill=\"#fff3df\"><\/path><path d=\"M66 20 H128 V58 H66 Z\" fill=\"#8d3b88\"><\/path><path d=\"M88 66 V78 H106 V66 M74 82 H120\" fill=\"#fff3df\"><\/path><path d=\"M80 36 Q85 40 90 36 M104 36 Q109 40 114 36 M90 48 Q97 53 104 48\" fill=\"none\" stroke=\"#fff3df\"><\/path><path d=\"M136 50 C160 50 150 80 172 76\" fill=\"none\"><\/path><\/g><\/g><\/svg>", "bulb": "<svg viewBox=\"0 0 193 94\" role=\"img\" aria-label=\"A light bulb with a bright idea\" style=\"background: #ffa6b3\"><defs><filter id=\"sbulb\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.022\" numOctaves=\"2\" seed=\"7\" result=\"a\"><\/feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"a\" scale=\"6\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"b\"><\/feDisplacementMap><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.35\" numOctaves=\"1\" seed=\"8\" result=\"c\"><\/feTurbulence><feDisplacementMap in=\"b\" in2=\"c\" scale=\"2.6\" xChannelSelector=\"G\" yChannelSelector=\"R\"><\/feDisplacementMap><\/filter><\/defs><g filter=\"url(#sbulb)\"><path d=\"M-2 -41 L-49 -37 L57 -31 L-67 -24 L76 -18 L-84 -14 L82 -5 L-90 2 L90 8 L-87 12 L78 18 L-70 24 L64 31 L-45 37\" transform=\"translate(96 47) rotate(-14)\" fill=\"none\" stroke=\"#f8b133\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/path><g stroke=\"#45132f\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M80 62 C54 40 70 8 97 8 C124 8 140 40 114 62 V72 H80 Z\" fill=\"#fff3df\"><\/path><path d=\"M80 72 H114 V84 H80 Z\" fill=\"#8d3b88\"><\/path><circle cx=\"88\" cy=\"38\" r=\"3.4\" fill=\"#45132f\" stroke=\"none\"><\/circle><circle cx=\"106\" cy=\"38\" r=\"3.4\" fill=\"#45132f\" stroke=\"none\"><\/circle><path d=\"M91 49 Q97 55 103 49 M46 20 L56 26 M42 44 H54 M148 20 L138 26 M152 44 H140\" fill=\"none\"><\/path><\/g><\/g><\/svg>"};
+let db=null,ed=null,eds=[],taste={},clips={},cur=0,mode='hosts',tts=null;
+const au=$('au');
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const day=d=>{const[y,m,n]=d.split('-').map(Number);return new Date(y,m-1,n)};
+const fb=s=>`<div class="fb"><button data-t="more" data-i="${esc(s.id)}" aria-pressed="${taste[s.id]?.v==='more'}">More like this</button><button data-t="less" data-i="${esc(s.id)}" aria-pressed="${taste[s.id]?.v==='less'}">Not for me</button><button data-c="${esc(s.id)}" aria-pressed="${!!clips[s.id]}">${clips[s.id]?'Clipped':'Clip it'}</button></div>`;
+const btns=(s,i)=>`<div class="btns"><a class="b ink" href="${esc(url(s.url))}" target="_blank" rel="noopener">Read</a><button class="b mar" data-p="${i}" data-m="quick">Quick take</button><button class="b" data-p="${i}" data-m="hosts">Two hosts</button></div>`;
+const by=s=>`${esc(s.kind)}, ${Number(s.min)||1} min. ${esc(s.author)} in ${esc(s.pub)}`;
+function paper(){
+  if(!ed){$('lead').innerHTML='<h2>No paper yet</h2><p>The pigeon hasn\'t delivered one. Check back in the morning.</p>';$('rest').innerHTML='';$('end').hidden=true;return}
+  const d=day(ed.date),n=new Date();
+  $('date').innerHTML=esc(d.toLocaleDateString('en-GB',{weekday:'short'}))+'<br>'+esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
+  $('bubble').textContent=ed.bubble||'turn the page';
+  const[s,...r]=ed.stories;
+  $('lead').innerHTML=`<h2><a href="${esc(url(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a></h2><p>${esc(s.dek)}</p><p class="meta">${by(s)}</p>${btns(s,0)}${fb(s)}`;
+  $('rest').innerHTML=r.map((s,i)=>`<article class="scrap"><div>${ART[s.art]||ART.bulb}<div class="in"><h3>${esc(s.title)}</h3><p>${esc(s.dek)}</p><p class="meta">${by(s)}</p>${btns(s,i+1)}${fb(s)}</div></div></article>`).join('');
+  $('end').hidden=false;
+  $('late').textContent=d.toDateString()===n.toDateString()?'':ed===eds[0]?'This is the latest paper. The next one is on its way.':'You are reading an old paper.';
+}
+function clip(){
+  const c=Object.entries(clips);
+  $('cl').innerHTML=c.length?c.map(([i,s])=>`<li><a href="${esc(url(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a><button data-c="${esc(i)}">Remove</button></li>`).join(''):'<li>Nothing yet. Tap "Clip it" on a story you want to keep.</li>';
+  const v=Object.values(taste),k=x=>[...new Set(v.filter(t=>t.v===x).map(t=>t.kind))].join(', ');
+  $('know').textContent=v.length?[k('more')&&'You want more: '+k('more')+'.',k('less')&&'You passed on: '+k('less')+'.'].filter(Boolean).join(' '):'Nothing yet. Tell it what you liked and tomorrow\'s paper will listen.';
+  $('old').innerHTML=eds.length>1?eds.slice(0,8).map((e,i)=>`<li><span>${esc(day(e.date).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))}</span><button data-e="${i}">Open this paper</button></li>`).join(''):'<li>None yet. Yesterday\'s paper will wait here tomorrow.</li>';
+}
+const ep=()=>ed?.stories[cur]?.audio?.[mode];
+function radio(load){
+  const s=ed?.stories[cur];if(!s)return;
+  const e=ep();
+  $('rt').textContent=s.title;$('rm').textContent=s.author+' in '+s.pub;
+  for(const[i,m]of[['mq','quick'],['mh','hosts']]){$(i).setAttribute('aria-pressed',mode===m);$(i).classList.toggle('ink',mode===m)}
+  $('q').innerHTML=ed.stories.map((x,i)=>`<li><button data-q="${i}" ${i===cur?'aria-current="true"':''}>${esc(x.title)}<span>${fmt(x.audio?.[mode]?.len)}</span></button></li>`).join('');
+  if(load){const u=blob(e?.src);au.pause();$('rs').textContent=u?'':'No recording for this one yet.';if(u)au.src=u;else au.removeAttribute('src');$('cap').textContent=mode==='hosts'?"press play, we're ready":'the short version, just Olive';$('cap').className='hand'}
+  tick();
+}
+function tick(){
+  const e=ep(),len=(isFinite(au.duration)&&au.duration)||e?.len||0,t=au.currentTime||0;
+  $('seek').max=len||1;$('seek').value=t;$('seek').style.setProperty('--p',(len?t/len*100:0)+'%');$('seek').setAttribute('aria-valuetext',fmt(t)+' of '+fmt(len));
+  $('t0').textContent=fmt(t);$('t1').textContent=fmt(len);
+  if(e?.cues&&t>0){let c=e.cues[0];for(const x of e.cues)if(x.at<=t+.05)c=x;if($('cap').textContent!==c.text){$('cap').textContent=c.text;$('cap').className='hand'+(c.who==='P'?' pip':'')}}
+}
+function icon(){const p=!au.paused;$('pi').setAttribute('d',p?'M8 5h4v22H8zM20 5h4v22h-4z':'M9 5l17 11L9 27z');$('play').setAttribute('aria-label',p?'Pause':'Play')}
+async function go(){if(!au.getAttribute('src'))return;tts?.stop?.();try{await au.play();au.playbackRate=rates[ri];$('rs').textContent=''}catch(e){if(e.name!=='AbortError')$('rs').textContent='The recording didn\'t start. Tap play again.'}}
+const rates=[1,1.25,1.5];let ri=0;
+$('rate').onclick=()=>{ri=(ri+1)%3;au.playbackRate=rates[ri];$('rate').textContent=rates[ri]+'x';$('rate').setAttribute('aria-label','Speed, '+rates[ri]+' times')};
+$('play').onclick=()=>au.paused?go():au.pause();
+$('back').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15);tick()};
+$('fwd').onclick=()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+15);tick()};
+$('seek').oninput=()=>{au.currentTime=+$('seek').value;tick()};
+if('mediaSession'in navigator){const M=navigator.mediaSession,on=(k,f)=>{try{M.setActionHandler(k,f)}catch{}};on('play',go);on('pause',()=>au.pause());on('seekbackward',()=>$('back').click());on('seekforward',()=>$('fwd').click());
+au.addEventListener('play',()=>{const s=ed.stories[cur];M.metadata=new MediaMetadata({title:s.title,artist:'Olive and Pip',album:'Crumb Radio',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})})}
+$('mq').onclick=()=>{mode='quick';radio(1)};$('mh').onclick=()=>{mode='hosts';radio(1)};
+for(const x of['play','pause','ended'])au.addEventListener(x,icon);
+for(const x of['timeupdate','loadedmetadata','seeked'])au.addEventListener(x,tick);
+au.addEventListener('error',()=>{if(au.getAttribute('src'))$('rs').textContent='This recording couldn\'t load. Check your connection and try again.'});
+au.addEventListener('ended',()=>{if(cur<ed.stories.length-1){cur++;radio(1);go()}else $('rs').textContent='That\'s the whole paper. See you tomorrow.'});
+const REPO='gabrielawr/daily-crumb',LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('crumb.'+k));v===null?localStorage.removeItem('crumb.'+k):localStorage.setItem('crumb.'+k,JSON.stringify(v))}catch{return null}};
+async function save(path){const k=path.split('/')[0];LS(k,k==='taste'?taste:clips);if(k==='taste'){LS('dirty',1);clearTimeout(save.t);save.t=setTimeout(sync,1500)}}
+let syncing=0;
+async function sync(){
+  const key=LS('key');if(!key||!LS('dirty')||syncing)return;syncing=1;
+  const u=`https://api.github.com/repos/${REPO}/contents/taste.json`,h={Authorization:'Bearer '+key,Accept:'application/vnd.github+json'};
+  try{
+    const g=await fetch(u,{headers:h,cache:'no-store'});if(!g.ok&&g.status!==404)throw g.status;
+    const sha=g.ok?(await g.json()).sha:undefined;LS('dirty',null);
+    const text=JSON.stringify(taste,null,1),b=btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+    const p=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify({message:'New likes',content:b,sha})});if(!p.ok)throw p.status;
+    $('ks').textContent='Connected. The pigeon has your latest likes.';
+  }catch(e){LS('dirty',1);$('ks').textContent=e===401||e===403||e===404?'GitHub said no to this key. Check that it is for daily-crumb, with Contents set to Read and write.':'Couldn\'t reach GitHub. Your likes are safe here and will be sent next time.'}
+  finally{syncing=0}
+}
+function keyed(){const k=!!LS('key');$('disc').hidden=!k;$('conn').hidden=k;$('key').hidden=k;if(k&&!$('ks').textContent)$('ks').textContent='Connected.'}
+$('conn').onclick=()=>{const v=$('key').value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(v)){$('ks').textContent='That doesn\'t look like a GitHub key. It starts with github_pat_.';return}LS('key',v);LS('dirty',1);$('key').value='';$('ks').textContent='Checking.';keyed();sync()};
+$('disc').onclick=()=>{LS('key',null);$('ks').textContent='Disconnected. Your likes stay on this phone.';keyed()};
+$('copy').onclick=async()=>{const v=Object.values(taste).sort((a,b)=>a.at<b.at?1:-1).slice(0,25);if(!v.length){$('cs').textContent='Nothing to copy yet.';return}
+  const s='My Daily Crumb likes:\n'+v.map(t=>(t.v==='more'?'More like: ':'Not for me: ')+t.title+' ('+t.kind+', '+t.pub+')').join('\n');
+  try{await navigator.clipboard.writeText(s);$('cs').textContent='Copied. Paste it to Claude.'}catch{$('cs').textContent='Your phone didn\'t allow copying. Try once more.'}};
+const busy=new Set();
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.p!=null){cur=+d.p;mode=d.m;location.hash='radio';radio(1);go()}
+  else if(d.q!=null){cur=+d.q;radio(1);go()}
+  else if(d.e!=null){ed=eds[+d.e];cur=0;paper();radio(1);location.hash='paper'}
+  else if(d.t||d.c){
+    const id=d.i||d.c,map=d.t?taste:clips,path=(d.t?'taste/':'clips/')+id;if(busy.has(path))return;
+    const s=ed?.stories.find(x=>x.id===id),was=map[id];
+    const now=d.t?(was?.v===d.t?null:{v:d.t,kind:s.kind,pub:s.pub,title:s.title,at:new Date().toISOString()}):was?null:{title:s.title,url:s.url,at:new Date().toISOString()};
+    if(now)map[id]=now;else delete map[id];paper();clip();busy.add(path);
+    try{await save(path,now)}catch{if(was)map[id]=was;else delete map[id];paper();clip();$('late').textContent='That didn\'t save. Try once more.'}finally{busy.delete(path)}
+  }
+});
+function route(){const h=['radio','clippings'].includes(location.hash.slice(1))?location.hash.slice(1):'paper';for(const m of document.querySelectorAll('main'))m.hidden=m.id!==h;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
+addEventListener('hashchange',route);route();icon();
+$('speak').onclick=async()=>{
+  if($('speak').dataset.on){tts.stop();return}
+  const lines=$('mine').value.split(/\n+/).flatMap(p=>p.match(/[\s\S]{1,1500}(?:[.!?]\s|$)|[\s\S]{1,1500}/g)||[]).map(x=>x.trim()).filter(Boolean).map(text=>({text,voice:'airy'}));
+  if(!lines.length){$('ss').textContent='Paste some text first.';return}
+  au.pause();$('speak').dataset.on=1;$('speak').textContent='Stop reading';$('ss').textContent='';
+  try{await tts.speak(lines)}catch(e){$('ss').textContent=e?.code==='rate_limited'?'Too much at once. Wait a minute, then try again.':e?.code==='not_granted'?'Reading aloud is turned off for this page.':''}
+  delete $('speak').dataset.on;$('speak').textContent='Read it to me';
+};
+(async()=>{
+  taste=LS('taste')||{};clips=LS('clips')||{};keyed();clip();sync();
+  const syn=window.speechSynthesis;$('own').hidden=!syn;
+  if(syn)tts={stop(){syn.cancel()},speak:ls=>new Promise(ok=>{syn.cancel();let n=ls.length;for(const l of ls){const u=new SpeechSynthesisUtterance(l.text);u.onend=u.onerror=()=>{if(!--n)ok()};syn.speak(u)}})};
+  let at='';
+  async function load(){
+    const g=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw r.status;return r.json()};
+    const {dates}=await g('papers/index.json');if(!dates?.length){paper();return}
+    if(dates[0]===at)return;
+    const first=await g(`papers/${dates[0]}.json`);if(!au.paused)return;at=dates[0];
+    eds=[first];ed=first;cur=0;paper();radio(1);clip();
+    const more=await Promise.allSettled(dates.slice(1,8).map(d=>g(`papers/${d}.json`)));
+    eds=[first,...more.filter(x=>x.value).map(x=>x.value)];clip();
+  }
+  const lost=()=>{if(!ed)$('lead').innerHTML='<h2>The pigeon got lost</h2><p>The paper couldn\'t be loaded. Check your connection and open the app again.</p>'};
+  load().catch(lost);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){load().catch(lost);sync()}});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+}
+</script>
+</body>
+</html>
