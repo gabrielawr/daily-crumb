@@ -123,6 +123,18 @@ nav a[aria-current]{text-decoration:underline wavy var(--tom) 3px;text-underline
 <div class="wrap lead" id="lead"><h2>Unfolding today's paper</h2><p>One moment, the pigeon is bringing it.</p></div>
 </div>
 <div class="wrap"><section class="two" id="rest" aria-label="More stories"></section>
+<style>
+#book{margin-top:40px;background:var(--pur);color:var(--pap);padding:26px 18px 16px;display:grid;grid-template-columns:104px 1fr;gap:16px 18px;align-items:start;clip-path:polygon(0 1.2%,12% 0,27% 1%,44% .2%,61% 1.3%,78% .1%,91% 1%,100% .3%,99.2% 24%,100% 49%,99% 73%,100% 99%,86% 100%,70% 98.9%,52% 99.8%,35% 98.8%,18% 100%,0 99%,.9% 71%,0 46%,1% 22%)}
+#book .cover{grid-row:span 2;aspect-ratio:2/3;background:var(--mar);color:var(--ink);border:3px solid var(--ink);border-left-width:11px;border-radius:5px 12px 9px 6px/7px 9px 13px 5px;rotate:-4deg;margin:6px 0 0 4px;padding:9px 6px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;font-size:18px;overflow:hidden;overflow-wrap:break-word}
+#book .cover small{font-size:14px}
+#book .hand.k{font-size:23px;color:var(--mar)}
+#book h2{font-size:27px;margin:4px 0 6px}
+#book .more{grid-column:1/-1;display:flex;flex-direction:column;gap:11px}
+#book .fb button{text-decoration-color:var(--mar)}#book .fb button[aria-pressed=true]{color:var(--mar)}
+#book :focus-visible{outline-color:var(--mar)}
+@media(min-width:760px){#book{grid-template-columns:150px 1fr;padding:34px 34px 22px;column-gap:30px}#book .more{grid-column:2}#book .cover{font-size:24px}#book .cover small{font-size:16px}}
+</style>
+<section id="book" aria-label="Book of the week" hidden></section>
 <p class="end hand" id="end" hidden>the end. go have an opinion about it<small id="late"></small></p></div>
 </main>
 
@@ -224,7 +236,12 @@ const day=d=>{const[y,m,n]=d.split('-').map(Number);return new Date(y,m-1,n)};
 const fb=s=>`<div class="fb"><button data-t="more" data-i="${esc(s.id)}" aria-pressed="${taste[s.id]?.v==='more'}">More like this</button><button data-t="less" data-i="${esc(s.id)}" aria-pressed="${taste[s.id]?.v==='less'}">Not for me</button><button data-c="${esc(s.id)}" aria-pressed="${!!clips[s.id]}">${clips[s.id]?'Clipped':'Clip it'}</button></div>`;
 const btns=(s,i)=>`<div class="btns"><a class="b ink" href="${esc(url(s.url))}" target="_blank" rel="noopener">Read</a><button class="b mar" data-p="${i}" data-m="quick">Quick take</button><button class="b" data-p="${i}" data-m="hosts">Two hosts</button></div>`;
 const by=s=>`${esc(s.kind)}, ${Number(s.min)||1} min. ${esc(s.author)} in ${esc(s.pub)}`;
+function book(){
+  const b=ed?.book;$('book').hidden=!b;if(!b){$('book').innerHTML='';return}
+  $('book').innerHTML=`<div class="cover hand" aria-hidden="true"><span>${esc(b.title)}</span><small>${esc(b.author)}</small></div><div><p class="hand k">book of the week</p><h2>${esc(b.title)}</h2><p class="meta">${esc(b.author)}, ${esc(b.year)}. ${esc(b.kind)}, about ${Number(b.pages)||'?'} pages</p></div><div class="more"><p>${esc(b.dek)}</p><p><b>Why it stretches you:</b> ${esc(b.why)}</p><div class="btns"><a class="b mar" style="color:var(--ink)" href="${esc(url(b.url))}" target="_blank" rel="noopener">Look inside</a></div>${fb(b)}</div>`;
+}
 function paper(){
+  book();
   if(!ed){$('lead').innerHTML='<h2>No paper yet</h2><p>The pigeon hasn\'t delivered one. Check back in the morning.</p>';$('rest').innerHTML='';$('end').hidden=true;return}
   const d=day(ed.date),n=new Date();
   $('date').innerHTML=esc(d.toLocaleDateString('en-GB',{weekday:'short'}))+'<br>'+esc(d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}));
@@ -302,7 +319,7 @@ document.addEventListener('click',async e=>{
   else if(d.e!=null){ed=eds[+d.e];cur=0;paper();radio(1);location.hash='paper'}
   else if(d.t||d.c){
     const id=d.i||d.c,map=d.t?taste:clips,path=(d.t?'taste/':'clips/')+id;if(busy.has(path))return;
-    const s=ed?.stories.find(x=>x.id===id),was=map[id];
+    const s=[...(ed?.stories||[]),ed?.book].find(x=>x?.id===id),was=map[id];
     const now=d.t?(was?.v===d.t?null:{v:d.t,kind:s.kind,pub:s.pub,title:s.title,at:new Date().toISOString()}):was?null:{title:s.title,url:s.url,at:new Date().toISOString()};
     if(now)map[id]=now;else delete map[id];paper();clip();busy.add(path);
     try{await save(path,now)}catch{if(was)map[id]=was;else delete map[id];paper();clip();$('late').textContent='That didn\'t save. Try once more.'}finally{busy.delete(path)}
